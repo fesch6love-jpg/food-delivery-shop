@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🍕 Наше меню</h1>
+<div class="product-grid">
+    {% for item in menu %}
+    <div class="card">
+        {% if item.image %}
+        <img src="{{ url_for('static', filename='images/' + item.image) }}" 
+             alt="{{ item.name }}" style="width:100%; border-radius:10px;">
+        {% else %}
+        <div style="height:150px; background:#e2e8f0; border-radius:10px; 
+                    display:flex; align-items:center; justify-content:center;">
+            🍽️
+        </div>
+        {% endif %}
+        <h3>{{ item.name }}</h3>
+        <p style="color:#718096;">{{ item.category }}</p>
+        <p style="font-size:24px; font-weight:bold; color:#667eea;">
+            {{ item.price }} ₽
+        </p>
+        <a href="/add_to_cart/{{ item.id }}" class="btn">Добавить в корзину</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

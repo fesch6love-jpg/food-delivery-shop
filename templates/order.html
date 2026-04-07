@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📝 Оформление заказа</h1>
+<div class="card">
+    <form method="POST" action="/place_order">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <textarea name="address" placeholder="Адрес доставки" rows="3" required></textarea>
+        <textarea name="comment" placeholder="Комментарий к заказу (например, время доставки, пожелания)" rows="2"></textarea>
+        <button type="submit">Подтвердить заказ</button>
+    </form>
+</div>
+{% endblock %}

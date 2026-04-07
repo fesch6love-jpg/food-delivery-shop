@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>👑 Панель администратора
+    <a href="/logout" style="float:right; background:#e53e3e; color:white; 
+       padding:5px 15px; border-radius:8px; text-decoration:none;">Выйти</a>
+</h1>
+<div class="card">
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="background:#667eea; color:white;">
+            <th style="padding:10px;">ID</th>
+            <th style="padding:10px;">Клиент</th>
+            <th style="padding:10px;">Телефон</th>
+            <th style="padding:10px;">Адрес</th>
+            <th style="padding:10px;">Заказ</th>
+            <th style="padding:10px;">Сумма</th>
+            <th style="padding:10px;">Комментарий</th>
+            <th style="padding:10px;">Статус</th>
+            <th style="padding:10px;">Действие</th>
+        </tr>
+        {% for order in orders %}
+        <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:10px;">{{ order.id }}</td>
+            <td style="padding:10px;">{{ order.customer_name }}</td>
+            <td style="padding:10px;">{{ order.customer_phone }}</td>
+            <td style="padding:10px;">{{ order.customer_address }}</td>
+            <td style="padding:10px;">{{ order.order_items }}</td>
+            <td style="padding:10px;">{{ order.total_price }} ₽</td>
+            <td style="padding:10px;">{{ order.comment if order.comment else '-' }}</td>
+            <td style="padding:10px;">
+                <span style="background:{% if order.status == 'Новый' %}#fef3c7
+                              {% elif order.status == 'Готовится' %}#dbeafe
+                              {% elif order.status == 'Доставка' %}#dcfce7
+                              {% else %}#e2e8f0{% endif %}; 
+                         padding:5px 10px; border-radius:20px;">
+                    {{ order.status }}
+                </span>
+            </td>
+            <td style="padding:10px;">
+                <select onchange="location.href='/update_status/{{ order.id }}/'+this.value">
+                    <option value="">Изменить статус</option>
+                    <option value="Новый">Новый</option>
+                    <option value="Готовится">Готовится</option>
+                    <option value="Доставка">Доставка</option>
+                    <option value="Выполнен">Выполнен</option>
+                </select>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
